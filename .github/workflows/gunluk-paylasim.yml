@@ -1,0 +1,59 @@
+name: Günlük paylaşım
+
+on:
+  schedule:
+    # 17:00 UTC = 20:00 İstanbul. 17:30 yedek (gün içinde zaten paylaşıldıysa atlanır).
+    - cron: "0 17 * * *"
+    - cron: "30 17 * * *"
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: "Kuru çalıştırma (sadece videoyu üret, paylaşma)"
+        type: boolean
+        default: true
+      zorla:
+        description: "Bugün paylaşılmış olsa bile paylaş"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paylasim
+  cancel-in-progress: false
+
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gereksinimler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+      - name: Mağazadaki yeni ürünleri bul (hata verirse atlanır)
+        continue-on-error: true
+        run: python src/urun_senkron.py
+      - name: Paylaş
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.kuru }}" = "true" ]; then ARGS="$ARGS --kuru"; fi
+          if [ "${{ github.event.inputs.zorla }}" = "true" ]; then ARGS="$ARGS --zorla"; fi
+          python src/paylas.py $ARGS
+      - name: Üretilen videoyu sakla (kuru çalıştırmada izlemek için)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uretilen-video
+          path: cikti/*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
