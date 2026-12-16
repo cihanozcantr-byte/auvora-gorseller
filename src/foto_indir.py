@@ -36,16 +36,33 @@ def sayfadan_adaylar(link):
     return temiz[:4]
 
 
+def liste_adaylari(kod):
+    """Shopier sayfasi GitHub sunucularina kapaliysa: urunler/foto_listesi.txt (kod hash1,hash2)."""
+    try:
+        satirlar = (FOTO_KLASOR / "foto_listesi.txt").read_text(encoding="utf-8").splitlines()
+    except Exception:
+        return []
+    for s in satirlar:
+        p = s.split()
+        if len(p) == 2 and p[0] == str(kod):
+            return ["https://cdn.shopier.app/pictures_large/Auvora_%s.webp" % h for h in p[1].split(",")]
+    return []
+
+
 def indir(kod, link, azami=3):
     if mevcut_fotolar(kod):
         return True
     if not link or os.environ.get("FOTO_INDIR_KAPALI"):
         return False
+    adaylar = []
     try:
         adaylar = sayfadan_adaylar(link)
     except Exception as e:
         print(f"  [{kod}] sayfa okunamadi: {e}")
-        return False
+    if not adaylar:
+        adaylar = liste_adaylari(kod)
+        if not adaylar:
+            return False
     klasor = FOTO_KLASOR / str(kod)
     klasor.mkdir(parents=True, exist_ok=True)
     sayac = 0
