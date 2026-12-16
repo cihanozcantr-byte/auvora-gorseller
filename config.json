@@ -1,0 +1,40 @@
+{
+  "hesap_adi": "auvora.world",
+  "ig_id": "17841443093764844",
+  "graph_surumu": "v25.0",
+  "magaza_linki": "https://www.shopier.com/Auvora",
+  "slogan": "A Little More Depth.",
+  "otomatik_paylasim": false,
+  "paylasim": {
+    "tur": "reel",
+    "hikaye_de_paylas": false,
+    "stiller": ["klasik", "cerceve", "minimal"],
+    "reel_suresi_ana": 9.0,
+    "reel_suresi_kapanis": 3.0
+  },
+  "etiketler": {
+    "genel": ["#auvora", "#erkekmoda", "#erkekgiyim", "#stil", "#kombin", "#modatrendleri", "#şıklık", "#tarz", "#alışveriş"],
+    "kategori": {
+      "Şort": ["#denizşortu", "#yazmodası", "#tatilkombini"],
+      "Saat": ["#kolsaati", "#saatkoleksiyonu", "#aksesuar"],
+      "Takım": ["#takımelbise", "#eşofmantakımı", "#spormoda"],
+      "Çanta": ["#çanta", "#elçantası", "#aksesuar"],
+      "Valiz": ["#valiz", "#seyahat", "#seyahatmoda"],
+      "Sweat": ["#hoodie", "#sweatshirt", "#sokakmodası"],
+      "Genel": ["#yenisezon", "#gününseçimi"]
+    }
+  },
+  "kancalar": [
+    "Bugünün seçimi.",
+    "Detaylarda fark var.",
+    "Tarzınıza biraz daha derinlik.",
+    "Koleksiyondan öne çıkan parça.",
+    "Şıklığın sade hali.",
+    "Gardırobunuza yakışacak bir seçki."
+  ],
+  "rapor": {
+    "gun_sayisi": 90,
+    "online_followers_saat_kaydirma": 11,
+    "demografi_icin_min_takipci": 100
+  }
+}
