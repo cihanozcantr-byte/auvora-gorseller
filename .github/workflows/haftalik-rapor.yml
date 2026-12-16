@@ -1,0 +1,36 @@
+name: Haftalık rapor
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rapor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Rapor
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: python src/rapor.py
+      - name: Kaydet
+        run: |
+          git config user.name "auvora-bot"
+          git config user.email "auvora-bot@users.noreply.github.com"
+          git add rapor veri
+          git diff --cached --quiet || git commit -m "Haftalık rapor $(date +%F)"
+          git pull --rebase -q && git push -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapor
+          path: rapor/
+          retention-days: 30
