@@ -1,5 +1,5 @@
 """'luks' stili: tam ekran sinematik foto, yavas zoom/kaydirma, sirali yazi animasyonu,
-altin cizgi, muzik. Sade ve luks."""
+altin cizgi, muzik. Sade ve luks. Videoda FIYAT GOSTERILMEZ."""
 import subprocess
 import tempfile
 from pathlib import Path
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from ortak import KOK, tl
+from ortak import KOK
 from reel_uret import (W, H, FPS, ALTIN, SIYAH, FILDISI, yazi, aralikli, sar, foto_yukle,
                        bulanik_arka, seg, ease)
 from muzik import muzik_dosyasi
@@ -69,18 +69,18 @@ def metin_katmani(cizim):
 
 
 def hazirla_katmanlar(urun, logo):
-    ad, fiyat = urun["ad"], tl(urun["fiyat"])
+    ad = urun["ad"]
     kat = (urun.get("kategori") or "").upper()
     kat = "" if kat == "GENEL" else kat
     fn_ad = yazi(70)
     tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     satirlar = sar(tmp, ad, fn_ad, 880)
-    y_ad = 1500
+    y_ad = 1580
     katmanlar = {}
 
     def kategori(d, k):
         if kat:
-            aralikli(d, (W // 2, 1388), kat, yazi(30), ALTIN, 10)
+            aralikli(d, (W // 2, 1466), kat, yazi(30), ALTIN, 10)
     katmanlar["kategori"] = metin_katmani(kategori)
 
     def adlar(d, k):
@@ -89,11 +89,6 @@ def hazirla_katmanlar(urun, logo):
             d.text((W // 2, y), s, font=fn_ad, fill=FILDISI, anchor="ma")
             y += 88
     katmanlar["ad"] = metin_katmani(adlar)
-    y_fiyat = y_ad + len(satirlar) * 88 + 34
-
-    def fiyat_(d, k):
-        d.text((W // 2, y_fiyat), fiyat, font=yazi(84, "Bold"), fill=ALTIN, anchor="ma")
-    katmanlar["fiyat"] = metin_katmani(fiyat_)
     lg = logo.resize((190, 190), Image.LANCZOS)
     kl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     kl.paste(lg, ((W - 190) // 2, 50), lg)
@@ -127,6 +122,7 @@ def kapanis(logo, slogan, cta):
     d.line([(W // 2 - 140, 1290), (W // 2 + 140, 1290)], fill=ALTIN, width=2)
     aralikli(d, (W // 2, 1330), slogan.upper(), yazi(34), ALTIN, 9)
     d.text((W // 2, 1470), cta, font=yazi(42), fill=FILDISI, anchor="ma")
+    aralikli(d, (W // 2, 1550), "SHOPIER.COM/AUVORA", yazi(32), ALTIN, 6)
     return t
 
 
@@ -174,14 +170,14 @@ def reel_luks(fotolar, urun, cikis, slogan="A Little More Depth.", ana_sure=9.0,
             kare = Image.blend(kare, kare_al(taban[k1], i1, yonler[k1 % 3]), seg(tt, b1, b1 + CAPRAZ))
         kare = kare.convert("RGBA")
         kare.alpha_composite(vin)
-        # sirali giris: logo -> cizgi -> kategori -> ad -> fiyat
+        # sirali giris: logo -> cizgi -> kategori -> ad
         kare.alpha_composite(alfa(kt["logo"], seg(t, 0.4, 1.2)))
         cz = seg(t, 0.9, 1.7)
         if cz > 0:
             d = ImageDraw.Draw(kare)
             yarim = int(110 * cz)
             d.line([(W // 2 - yarim, cizgi_y), (W // 2 + yarim, cizgi_y)], fill=ALTIN + (255,), width=2)
-        for ad_, a0, a1 in (("kategori", 1.1, 1.8), ("ad", 1.4, 2.3), ("fiyat", 2.0, 2.9)):
+        for ad_, a0, a1 in (("kategori", 1.1, 1.8), ("ad", 1.4, 2.3)):
             a = seg(t, a0, a1)
             if a > 0:
                 kare.alpha_composite(kaydir(alfa(kt[ad_], a), (1 - a) * 28))
