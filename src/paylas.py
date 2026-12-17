@@ -115,7 +115,7 @@ def ana():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kuru", action="store_true")
     ap.add_argument("--zorla", action="store_true")
-    ap.add_argument("--stil", choices=["klasik", "cerceve", "minimal"])
+    ap.add_argument("--stil", choices=["klasik", "cerceve", "minimal", "luks"])
     a = ap.parse_args()
     cfg = ayar()
     kuru = a.kuru
