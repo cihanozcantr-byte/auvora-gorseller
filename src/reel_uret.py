@@ -172,6 +172,9 @@ def kapanis_tuval(stil, logo_k, magaza_slogan, cfg_cta):
 
 def reel_uret(fotolar, urun, stil, cikis, magaza_slogan="A Little More Depth.",
               ana_sure=9.0, kapanis_sure=3.0, cta="Sipariş için profildeki bağlantı"):
+    if stil == "luks":
+        from reel_luks import reel_luks
+        return reel_luks(fotolar, urun, cikis, magaza_slogan, ana_sure, kapanis_sure, cta)
     fotolar = [Path(f) for f in fotolar][:3]
     if not fotolar:
         raise ValueError("En az bir fotograf gerekli")
