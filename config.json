@@ -8,7 +8,7 @@
   "paylasim": {
     "tur": "reel",
     "hikaye_de_paylas": false,
-    "stiller": ["klasik", "cerceve", "minimal"],
+    "stiller": ["luks"],
     "reel_suresi_ana": 9.0,
     "reel_suresi_kapanis": 3.0
   },
