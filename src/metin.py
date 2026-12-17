@@ -7,7 +7,7 @@ def aciklama_olustur(urun, cfg, tohum):
     """urun: urunler.csv satiri; tohum: gun sayisi (her gun farkli ama tekrarlanabilir)."""
     rnd = random.Random(tohum)
     kanca = rnd.choice(cfg["kancalar"])
-    govde = f"{urun['ad']}\n{tl(urun['fiyat'])}"
+    govde = f"{urun['ad']}"
     cta = f"Sipariş ve detaylar için profilimizdeki bağlantıya tıklayın.\n🔗 {cfg['magaza_linki']}"
     genel = list(cfg["etiketler"]["genel"])
     kat = cfg["etiketler"]["kategori"].get(urun.get("kategori", ""), cfg["etiketler"]["kategori"]["Genel"])
