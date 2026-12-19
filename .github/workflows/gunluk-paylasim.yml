@@ -49,6 +49,19 @@ jobs:
           if [ "${{ github.event.inputs.kuru }}" = "true" ]; then ARGS="$ARGS --kuru"; fi
           if [ "${{ github.event.inputs.zorla }}" = "true" ]; then ARGS="$ARGS --zorla"; fi
           python src/paylas.py $ARGS
+      - name: Çıktıyı doğrula (biçim, süre, açıklama dosyası)
+        if: always()
+        run: |
+          ls -l cikti || true
+          for f in cikti/*.mp4; do
+            [ -f "$f" ] || continue
+            echo "VIDEO: $f"
+            ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name -show_entries format=duration -of default=noprint_wrappers=1 "$f"
+          done
+          for f in cikti/*.txt; do
+            [ -f "$f" ] || continue
+            echo "ACIKLAMA DOSYASI: $f ($(wc -c < "$f") bayt)"
+          done
       - name: Üretilen videoyu sakla (kuru çalıştırmada izlemek için)
         if: always()
         uses: actions/upload-artifact@v4
