@@ -61,3 +61,8 @@ def tl(fiyat):
         return f"{n:,}".replace(",", ".") + " TL"
     except Exception:
         return str(fiyat)
+
+
+def tr_buyuk(metin):
+    """Turkce-guvenli buyuk harf: i->İ, ı->I (Python .upper() i harfini I yapar, bu yanlistir)."""
+    return (metin or "").replace("i", "İ").replace("ı", "I").upper()
