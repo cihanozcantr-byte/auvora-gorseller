@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from ortak import KOK
+from ortak import KOK, tr_buyuk
 from reel_uret import (W, H, FPS, ALTIN, SIYAH, FILDISI, yazi, aralikli, sar, foto_yukle,
                        bulanik_arka, seg, ease)
 from muzik import muzik_dosyasi
@@ -70,7 +70,7 @@ def metin_katmani(cizim):
 
 def hazirla_katmanlar(urun, logo):
     ad = urun["ad"]
-    kat = (urun.get("kategori") or "").upper()
+    kat = tr_buyuk(urun.get("kategori"))
     kat = "" if kat == "GENEL" else kat
     fn_ad = yazi(70)
     tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
@@ -120,7 +120,7 @@ def kapanis(logo, slogan, cta):
     lg = logo.resize((s, s), Image.LANCZOS)
     t.paste(lg, ((W - s) // 2, 340), lg)
     d.line([(W // 2 - 140, 1290), (W // 2 + 140, 1290)], fill=ALTIN, width=2)
-    aralikli(d, (W // 2, 1330), slogan.upper(), yazi(34), ALTIN, 9)
+    aralikli(d, (W // 2, 1330), tr_buyuk(slogan), yazi(34), ALTIN, 9)
     d.text((W // 2, 1470), cta, font=yazi(42), fill=FILDISI, anchor="ma")
     aralikli(d, (W // 2, 1550), "SHOPIER.COM/AUVORA", yazi(32), ALTIN, 6)
     return t
