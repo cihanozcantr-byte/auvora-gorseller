@@ -2,7 +2,7 @@
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
-from ortak import KOK, tl
+from ortak import KOK, tl, tr_buyuk
 
 W, H, FPS = 1080, 1920, 30
 ALTIN = (198, 166, 106)
@@ -116,7 +116,7 @@ def katman_olustur(stil, urun, logo_k):
     d = ImageDraw.Draw(kat)
     ad = urun["ad"]
     fiyat = tl(urun["fiyat"])
-    kategori = (urun.get("kategori") or "").upper()
+    kategori = tr_buyuk(urun.get("kategori"))
     if stil == "klasik":
         for y in range(1150, H):
             a = int(235 * min(1, (y - 1150) / 420))
@@ -165,7 +165,7 @@ def kapanis_tuval(stil, logo_k, magaza_slogan, cfg_cta):
     lg = logo_k.resize((s, s), Image.LANCZOS)
     tuval.paste(lg, ((W - s) // 2, 330), lg)
     d.line([(W // 2 - 150, 1290), (W // 2 + 150, 1290)], fill=ALTIN, width=3)
-    aralikli(d, (W // 2, 1330), magaza_slogan.upper(), yazi(36), ALTIN, 8)
+    aralikli(d, (W // 2, 1330), tr_buyuk(magaza_slogan), yazi(36), ALTIN, 8)
     d.text((W // 2, 1480), cfg_cta, font=yazi(44), fill=FILDISI if koyu else KOYU, anchor="ma")
     return tuval
 
