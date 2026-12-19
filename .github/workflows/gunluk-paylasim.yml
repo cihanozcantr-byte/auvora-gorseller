@@ -54,6 +54,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: uretilen-video
-          path: cikti/*.mp4
+          path: |
+            cikti/*.mp4
+            cikti/*.txt
           if-no-files-found: ignore
           retention-days: 7
