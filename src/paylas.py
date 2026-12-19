@@ -159,6 +159,8 @@ def ana():
         aciklama = aciklama_olustur(urun, cfg, bugun().toordinal())
         tur, url, kaynak, stil_adi = "reel", None, "otomatik", stil
     print("---- ACIKLAMA ----\n" + aciklama + "\n------------------")
+    # Onay panelinin okuyabilmesi icin aciklama videonun yanina yazilir (artifact'a girer).
+    (CIKTI / f"{tarih}.txt").write_text(aciklama, encoding="utf-8")
     if yol:
         print(f"Medya dosyasi: {yol}")
     if kuru:
